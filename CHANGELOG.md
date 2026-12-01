@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.16](https://github.com/archoleat/notifier/compare/v1.1.15...v1.1.16) (2026-12-01)
+
+### Documentation
+
+* explain Node regression test entry points ([fa16071](https://github.com/archoleat/notifier/commit/fa16071f04109992a95255cbd4d85a9fded81f83))
+
 ## [1.1.15](https://github.com/archoleat/notifier/compare/v1.1.14...v1.1.15) (2026-11-09)
 
 ### Bug Fixes
