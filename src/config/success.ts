@@ -1,5 +1,5 @@
-import type { Parameters } from '#types/parameters.js';
-import { splitter } from '#utils/splitter/splitter.js';
+import type { Parameters } from '#types/parameters.ts';
+import { splitter } from '#utils/splitter/splitter.ts';
 
 const success = async (parameters: Parameters) => {
   const { message, hasTime = true, notificationMode = 'console' } = parameters;

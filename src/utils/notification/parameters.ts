@@ -1,5 +1,5 @@
-import type { HasTime } from '#types/has-time.js';
-import type { Message } from '#types/message.js';
+import type { HasTime } from '#types/has-time.ts';
+import type { Message } from '#types/message.ts';
 
 type Parameters = {
   message: Message;

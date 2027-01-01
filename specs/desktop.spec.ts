@@ -1,3 +1,5 @@
+import { isAbsolute } from 'node:path';
+
 import {
   afterEach,
   beforeEach,
@@ -6,18 +8,18 @@ import {
   mock,
   test as spec,
 } from 'bun:test';
-import { execFile } from 'node:child_process';
-import { isAbsolute } from 'node:path';
-
 import Notifier from 'node-notifier';
 
 import { notifier } from '#utils/notifier/notifier.ts';
 
 mock.module('node-notifier', () => ({ default: { notify: mock() } }));
 mock.module('node:os', () => ({ platform: () => 'darwin' }));
-mock.module('node:child_process', () => ({
-  execFile: mock((_file, _args, callback) => callback(null)),
-}));
+
+const execFile = mock((_file: string, _args: string[], callback: () => void) => {
+  callback();
+});
+
+mock.module('node:child_process', () => ({ execFile }));
 
 beforeEach(() => {
   (Notifier.notify as ReturnType<typeof mock>).mockImplementation(
@@ -27,7 +29,7 @@ beforeEach(() => {
 
 afterEach(() => {
   (Notifier.notify as ReturnType<typeof mock>).mockReset();
-  (execFile as ReturnType<typeof mock>).mockClear();
+  execFile.mockClear();
 });
 
 describe('Desktop notification paths', () => {
@@ -55,7 +57,7 @@ describe('macOS architecture fallback', () => {
 
       await notifier({ icon: 'info', message, title: 'info' });
 
-      const args = (execFile as ReturnType<typeof mock>).mock.calls[0];
+      const args = execFile.mock.calls[0];
 
       expect(args?.[0]).toBe('/usr/bin/osascript');
       expect(args?.[1]?.slice(-2)).toEqual([message, 'INFO']);
@@ -72,6 +74,7 @@ describe('macOS architecture fallback', () => {
     await expect(
       notifier({ icon: 'info', message: 'Hello', title: 'info' }),
     ).rejects.toThrow('Permission denied');
+
     expect(execFile).not.toHaveBeenCalled();
   });
 });
@@ -89,8 +92,6 @@ spec(
 
     await notifier({ icon: 'info', message: '-i', title: 'info' });
 
-    expect(
-      (execFile as ReturnType<typeof mock>).mock.calls[0]?.[1]?.slice(-3),
-    ).toEqual(['--', '-i', 'INFO']);
+    expect(execFile.mock.calls[0]?.[1]?.slice(-3)).toEqual(['--', '-i', 'INFO']);
   },
 );

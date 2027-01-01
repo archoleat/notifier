@@ -1,23 +1,28 @@
+import { resolve } from 'node:path';
+
+import alias from '@rollup/plugin-alias';
 import { defineConfig } from 'rollup';
 import { dts } from 'rollup-plugin-dts';
-import { minify } from 'rollup-plugin-esbuild';
-import { resolve } from 'node:path';
-import alias from '@rollup/plugin-alias';
+import esbuild from 'rollup-plugin-esbuild';
 import copy from 'rollup-plugin-copy';
-import typescript from '@rollup/plugin-typescript';
 
 const destinationFolder = 'dist';
 const sourceFolder = 'src';
-const configFolder = `${sourceFolder}/config`;
 const iconsFolder = `${sourceFolder}/icons`;
-const typesFolder = `${sourceFolder}/data/types`;
-const utilsFolder = `${sourceFolder}/utils`;
-const helpersFolder = `${utilsFolder}/helpers`;
 const fileFormat = 'es';
 const fileName = 'index';
 const declarationFile = `${fileName}.d.ts`;
 const entryFile = `${fileName}.ts`;
 const outputFile = `${fileName}.js`;
+
+const aliasPlugin = alias({
+  entries: [
+    { find: '#config', replacement: resolve(sourceFolder, 'config') },
+    { find: '#helpers', replacement: resolve(sourceFolder, 'utils/helpers') },
+    { find: '#types', replacement: resolve(sourceFolder, 'data/types') },
+    { find: '#utils', replacement: resolve(sourceFolder, 'utils') },
+  ],
+});
 
 export default defineConfig([
   {
@@ -33,8 +38,8 @@ export default defineConfig([
       copy({
         targets: [{ src: iconsFolder, dest: destinationFolder }],
       }),
-      typescript(),
-      minify(),
+      aliasPlugin,
+      esbuild({ minify: true }),
     ],
     input: `${sourceFolder}/${entryFile}`,
     output: {
@@ -43,29 +48,7 @@ export default defineConfig([
     },
   },
   {
-    plugins: [
-      alias({
-        entries: [
-          {
-            find: '#config',
-            replacement: resolve(`${configFolder}/`),
-          },
-          {
-            find: '#helpers',
-            replacement: resolve(`${helpersFolder}/`),
-          },
-          {
-            find: '#types',
-            replacement: resolve(`${typesFolder}/`),
-          },
-          {
-            find: '#utils',
-            replacement: resolve(`${utilsFolder}/`),
-          },
-        ],
-      }),
-      dts(),
-    ],
+    plugins: [aliasPlugin, dts()],
     input: `${sourceFolder}/${entryFile}`,
     output: {
       file: `${destinationFolder}/${declarationFile}`,
