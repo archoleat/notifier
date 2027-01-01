@@ -1,10 +1,11 @@
-import { describe, expect, test as spec, mock } from 'bun:test';
+import { describe, expect, mock, test as spec } from 'bun:test';
 
 import { warning } from '#config/warning.ts';
-import type { DefaultParametersTypes, TestCaseTypes } from '#types/test-case.ts';
+
+import type { DefaultParametersTypes, TestCaseTypes } from './types/test-case.ts';
 
 mock.module('#utils/splitter/splitter.ts', () => ({
-  splitter: mock((params) => JSON.stringify(params)),
+  splitter: mock((params) => params),
 }));
 
 const defaultParameters: DefaultParametersTypes = {
@@ -68,7 +69,7 @@ describe('warning function', () => {
     spec(description, async () => {
       const result = await warning(input);
 
-      expect(JSON.parse(result)).toEqual(expected);
+      expect(result).toEqual(expected);
     });
   }
 });

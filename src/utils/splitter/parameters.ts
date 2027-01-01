@@ -1,4 +1,4 @@
-import type { Parameters as Common } from '#types/parameters.js';
+import type { Parameters as Common } from '#types/parameters.ts';
 
 type Parameters = Common & {
   icon: string;

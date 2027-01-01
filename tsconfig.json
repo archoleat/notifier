@@ -1,13 +1,10 @@
 {
   "compilerOptions": {
     "skipLibCheck": true,
-    "declaration": true,
-    "emitDeclarationOnly": true,
-    "outDir": "dist",
+    "noEmit": true,
     "lib": ["DOM", "ESNext"],
     "target": "ESNext",
     "allowImportingTsExtensions": true,
-    "rewriteRelativeImportExtensions": true,
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
     "paths": {
@@ -16,8 +13,7 @@
       "#types/*": ["./src/data/types/*"],
       "#utils/*": ["./src/utils/*"]
     },
-    "rootDir": "src",
-    "types": ["chalk", "node"],
+    "types": ["node", "bun"],
     "disableReferencedProjectLoad": true,
     "allowUnreachableCode": false,
     "allowUnusedLabels": false,
@@ -30,6 +26,5 @@
     "noUnusedParameters": true,
     "strict": true
   },
-  "exclude": ["specs"],
-  "include": ["src"]
+  "include": ["src", "specs"]
 }

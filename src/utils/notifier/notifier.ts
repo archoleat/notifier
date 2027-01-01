@@ -5,7 +5,7 @@ import { promisify } from 'node:util';
 
 import Notifier from 'node-notifier';
 
-import { truncate } from '#helpers/truncate/truncate.js';
+import { truncate } from '#helpers/truncate/truncate.ts';
 
 import type { Parameters } from './parameters.ts';
 
